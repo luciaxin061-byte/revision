@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f2e7">
+  <meta name="description" content="Explore a redesigned second-grade Chinese unit through Peking Opera gestures and everyday activities.">
+  <title>The Peking Opera Classroom</title>
+  <link rel="icon" href="assets/classroom-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="classroom.js" defer></script>
+</head>
+<body>
+  <a href="#room" class="skip">Skip to the classroom</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="#top">
+        <span class="seal" lang="zh" aria-hidden="true">戏</span>
+        <span>Opera Classroom</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a class="current" href="#room" aria-current="page">Classroom</a>
+        <button type="button" data-open="lesson">Lesson plan</button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="top">
+    <section class="intro" aria-labelledby="title">
+      <p class="overline"><span lang="zh">京剧与中文</span><span class="divider" aria-hidden="true"></span> Grade 2 Chinese</p>
+      <h1 id="title">The Peking Opera Classroom</h1>
+      <p class="subtitle">A redesigned Chinese unit that connects Peking Opera gestures with everyday activities.</p>
+    </section>
+
+    <section class="room-section" id="room" aria-labelledby="room-title" tabindex="-1">
+      <div class="room-caption">
+        <h2 id="room-title">Explore the classroom</h2>
+        <p>Choose an object to open it.</p>
+      </div>
+      <div class="room-window">
+        <div class="room-art">
+          <img src="assets/classroom.webp" alt="" width="1536" height="830" fetchpriority="high">
+          <button type="button" class="hotspot main-board" data-open="lesson" aria-label="Main blackboard, revised lessons and slides">
+            <span class="board-writing" aria-hidden="true"><span lang="zh">我们的京剧课堂</span><strong>Our Lesson Plan</strong></span>
+            <span class="pin" aria-hidden="true">+</span>
+          </button>
+          <button type="button" class="hotspot little-board" data-open="learner" aria-label="Small blackboard, learner analysis">
+            <span class="pin" aria-hidden="true">+</span>
+            <span class="room-label" aria-hidden="true">Learner Analysis</span>
+          </button>
+          <button type="button" class="hotspot chalk" data-open="context" aria-label="Chalk, context analysis">
+            <span class="pin" aria-hidden="true">+</span>
+            <span class="room-label" aria-hidden="true">Context Analysis</span>
+          </button>
+          <button type="button" class="hotspot plant" data-open="materials" aria-label="Plant, teaching materials">
+            <span class="pin" aria-hidden="true">+</span>
+            <span class="room-label" aria-hidden="true">Teaching Materials</span>
+          </button>
+        </div>
+      </div>
+      <nav class="object-nav" aria-label="Classroom objects">
+        <button type="button" data-open="lesson"><span class="object-icon icon-board" aria-hidden="true"></span><span><strong>Lessons &amp; Slides</strong><small>Main blackboard</small></span></button>
+        <button type="button" data-open="learner"><span class="object-icon icon-learner" aria-hidden="true"></span><span><strong>Learner Analysis</strong><small>Small blackboard</small></span></button>
+        <button type="button" data-open="context"><span class="object-icon icon-chalk" aria-hidden="true"></span><span><strong>Context Analysis</strong><small>Chalk</small></span></button>
+        <button type="button" data-open="materials"><span class="object-icon icon-plant" aria-hidden="true"></span><span><strong>Teaching Materials</strong><small>Potted plant</small></span></button>
+      </nav>
+    </section>
+    <footer class="footnote"><span lang="zh">京剧与中文</span> <span aria-hidden="true">·</span> Final Project <span aria-hidden="true">·</span> Instructional Redesign</footer>
+  </main>
+
+  <dialog id="classroom-panel" aria-labelledby="panel-title">
+    <header class="panel-header">
+      <div>
+        <p class="overline" id="panel-object"></p>
+        <h2 id="panel-title" tabindex="-1"></h2>
+      </div>
+      <button type="button" class="close" id="close-panel" aria-label="Close panel" title="Close (Esc)"><span aria-hidden="true">×</span></button>
+    </header>
+    <div class="panel-body" id="panel-body"></div>
+  </dialog>
+
+  <template id="lesson-template">
+    <blockquote class="driving-question"><span>Driving question</span>How can we use Peking Opera gestures and Chinese to show our family members’ favorite daily activities?</blockquote>
+    <div class="lesson-switch" role="group" aria-label="Lesson views">
+      <button type="button" data-lesson-view="plan" aria-pressed="true">7-day lesson plan</button>
+      <button type="button" data-lesson-view="slides" aria-pressed="false">Slides &amp; demo</button>
+      <button type="button" data-lesson-view="redesign" aria-pressed="false">What changed</button>
+    </div>
+    <div id="lesson-view"></div>
+  </template>
+
+  <template id="learner-template">
+    <div class="stats">
+      <div><strong>Grade 2</strong><span>Elementary Chinese in NYC</span></div>
+      <div><strong>20–25</strong><span>Students per class</span></div>
+      <div><strong>≈ 1 year</strong><span>Of prior Chinese study</span></div>
+    </div>
+    <div class="note-grid">
+      <article class="note"><h3>What students bring</h3><p>Students can introduce themselves and people they know using basic Chinese. Familiarity with Peking Opera and comfort performing in front of others vary.</p></article>
+      <article class="note peach"><h3>What support looks like</h3><p>A student may recognize an action in a picture and still need help putting it into words. Pictures, gestures, pinyin and sentence starters give students ways to begin.</p></article>
+      <article class="note gold"><h3>How we check progress</h3><p>Observe listening and reading, partner conversations, and speaking or writing separately. Adjust prompts as students gain independence.</p></article>
+      <article class="note blue"><h3>How students can participate</h3><p>Start with pairs or small groups. Students can choose a person they feel comfortable featuring and present through video, a narrated storyboard, or a live performance.</p></article>
+    </div>
+  </template>
+
+  <template id="context-template">
+    <div class="stats context-stats">
+      <div><strong>45 min</strong><span>Per session</span></div>
+      <div><strong>7 lessons</strong><span>Full redesigned sequence</span></div>
+      <div><strong>In class</strong><span>Practice and feedback</span></div>
+    </div>
+    <div class="note-grid">
+      <article class="note gold"><h3>A shared starting point</h3><p>The school’s Lunar New Year performance gives students something familiar to discuss. They look at how performers use their hands and eyes to suggest objects and actions.</p></article>
+      <article class="note blue"><h3>How the room is used</h3><p>Whole-class demonstrations lead into partner talk and small-group work. The Learning Journey board keeps students’ questions and progress visible throughout the unit.</p></article>
+      <article class="note"><h3>Tools on hand</h3><p>Short clips play on the smartboard. Printed word cards, sentence frames and authentic event posters stay available at desks. School tablets support in-class recordings.</p></article>
+      <article class="note peach"><h3>Access beyond the room</h3><p>Home practice time, recording equipment and adult help can vary. Build in class time for feedback, and offer video, narrated storyboard and live presentation options.</p></article>
+    </div>
+    <button type="button" class="action context-material" data-resource="journey" data-open="materials">See the Learning Journey board</button>
+  </template>
+
+  <template id="materials-template">
+    <p class="panel-intro">Preview the cards, conversation slides and classroom board. Open any resource to see the original or print a copy.</p>
+    <div class="materials-grid" id="materials-grid"></div>
+  </template>
+</body>
+</html>
